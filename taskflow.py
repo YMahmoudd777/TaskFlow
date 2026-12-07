@@ -1,3 +1,4 @@
+MESSAGE = "Welcome to TaskFlow"
 def add_task(tasks, title):
     if not title.strip():
         raise ValueError("Task title cannot be empty")
