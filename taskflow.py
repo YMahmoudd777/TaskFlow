@@ -16,3 +16,7 @@ def remove_task(tasks, title):
 
     tasks.remove(title)
     return True
+
+
+def get_tasks(tasks):
+    return tasks
