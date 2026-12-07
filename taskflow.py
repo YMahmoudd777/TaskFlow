@@ -20,3 +20,9 @@ def remove_task(tasks, title):
 
 def get_tasks(tasks):
     return tasks
+def update_task(tasks, old_title, new_title):
+    if old_title not in tasks:
+        return False
+
+    tasks[tasks.index(old_title)] = new_title.strip()
+    return True
