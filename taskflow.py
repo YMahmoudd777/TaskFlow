@@ -20,3 +20,11 @@ def remove_task(tasks, title):
 
 def get_tasks(tasks):
     return tasks
+def search_task(tasks, keyword):
+    results = []
+
+    for task in tasks:
+        if keyword.lower() in task.lower():
+            results.append(task)
+
+    return results
