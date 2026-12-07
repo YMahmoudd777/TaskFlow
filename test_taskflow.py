@@ -1,0 +1,66 @@
+import pytest
+from taskflow import count_tasks, add_task, remove_task
+@pytest.fixture
+def sample_tasks():
+    return ["Study Python", "Practice Git", "Review"]
+
+def test_count_tasks(sample_tasks):
+    result = count_tasks(sample_tasks)
+
+    assert result == 3
+
+
+def test_count_tasks_empty_list():
+    tasks = []
+
+    result = count_tasks(tasks)
+
+    assert result == 0
+
+
+def test_add_task():
+    tasks = []
+
+    result = add_task(tasks, "Learn Python")
+
+    assert result == ["Learn Python"]
+
+
+def test_add_task_empty_title():
+    tasks = []
+
+    with pytest.raises(ValueError):
+        add_task(tasks, "")
+def test_add_task_spaces_only():
+    tasks = []
+
+    with pytest.raises(ValueError):
+        add_task(tasks, "   ")
+def test_remove_task(sample_tasks):
+    result = remove_task(sample_tasks, "Study Python")
+
+    assert result is True
+    assert sample_tasks == ["Practice Git", "Review"]
+def test_remove_nonexistent_task():
+    tasks = ["Study Python", "Practice Git"]
+
+    result = remove_task(tasks, "Play Football")
+
+    assert result is False
+    assert tasks == ["Study Python", "Practice Git"]
+def test_count_tasks_one_item():
+    tasks = ["Study Python"]
+
+    result = count_tasks(tasks)
+
+    assert result == 1    
+@pytest.mark.parametrize(
+    "tasks, expected",
+    [
+        ([], 0),
+        (["Study Python"], 1),
+        (["Study", "Git", "Python"], 3),
+    ]
+)
+def test_count_tasks_parametrize(tasks, expected):
+    assert count_tasks(tasks) == expected
