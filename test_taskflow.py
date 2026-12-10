@@ -1,5 +1,5 @@
 import pytest
-from taskflow import count_tasks, add_task, remove_task
+from taskflow import count_tasks, add_task, remove_task, get_tasks, search_task
 @pytest.fixture
 def sample_tasks():
     return ["Study Python", "Practice Git", "Review"]
@@ -65,7 +65,26 @@ def test_count_tasks_one_item():
 )
 def test_count_tasks_parametrize(tasks, expected):
     assert count_tasks(tasks) == expected 
+
 def test_add_task_trims_outer_spaces():
     tasks = []
     add_task(tasks, "    Read   ")
     assert tasks == ["Read"]
+
+def test_get_tasks(sample_tasks):
+    result = get_tasks(sample_tasks)
+
+    assert result == ["Study Python", "Practice Git", "Review"]
+
+def test_search_task(sample_tasks):
+    result = search_task(sample_tasks, "Python")
+
+    assert result == ["Study Python"]
+def test_search_task_case_insensitive(sample_tasks):
+    result = search_task(sample_tasks, "python")
+
+    assert result == ["Study Python"]
+def test_search_task_no_match(sample_tasks):
+    result = search_task(sample_tasks, "Football")
+
+    assert result == []
