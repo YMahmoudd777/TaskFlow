@@ -60,7 +60,12 @@ def test_count_tasks_one_item():
         ([], 0),
         (["Study Python"], 1),
         (["Study", "Git", "Python"], 3),
+        (["Study", "Git"], 2),
     ]
 )
 def test_count_tasks_parametrize(tasks, expected):
-    assert count_tasks(tasks) == expected
+    assert count_tasks(tasks) == expected 
+def test_add_task_trims_outer_spaces():
+    tasks = []
+    add_task(tasks, "    Read   ")
+    assert tasks == ["Read"]
