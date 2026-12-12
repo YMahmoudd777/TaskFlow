@@ -1,4 +1,6 @@
 MESSAGE = "Welcome to TaskFlow"
+
+
 def add_task(tasks, title):
     if not title.strip():
         raise ValueError("Task title cannot be empty")
@@ -21,6 +23,8 @@ def remove_task(tasks, title):
 
 def get_tasks(tasks):
     return tasks
+
+
 def search_task(tasks, keyword):
     results = []
 
