@@ -33,3 +33,14 @@ def search_task(tasks, keyword):
             results.append(task)
 
     return results
+
+def set_task_priority(priorities, title, priority):
+    if priority not in ["Low", "Medium", "High"]:
+        raise ValueError("Invalid priority")
+
+    priorities[title] = priority
+    return priorities
+
+
+def get_task_priority(priorities, title):
+    return priorities.get(title, "Medium")
