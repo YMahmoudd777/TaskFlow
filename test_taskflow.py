@@ -1,5 +1,5 @@
 import pytest
-from taskflow import count_tasks, add_task, remove_task, get_tasks, search_task
+from taskflow import count_tasks, add_task, remove_task, get_tasks, search_task, set_task_priority, get_task_priority
 
 
 @pytest.fixture
@@ -105,3 +105,32 @@ def test_search_task_no_match(sample_tasks):
     result = search_task(sample_tasks, "Football")
 
     assert result == []
+
+def test_set_task_priority():
+    priorities = {}
+
+    result = set_task_priority(priorities, "Study Python", "High")
+
+    assert result == {"Study Python": "High"}
+
+
+def test_get_task_priority():
+    priorities = {"Study Python": "High"}
+
+    result = get_task_priority(priorities, "Study Python")
+
+    assert result == "High"
+
+
+def test_get_task_priority_default():
+    priorities = {}
+
+    result = get_task_priority(priorities, "Study Python")
+
+    assert result == "Medium"
+
+def test_set_task_priority_invalid():
+    priorities = {}
+
+    with pytest.raises(ValueError, match="Invalid priority"):
+        set_task_priority(priorities, "Study Python", "Urgent")
